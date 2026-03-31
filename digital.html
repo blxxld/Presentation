@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module B: Digital Intimacy（数字亲密）</title>
+    <style>
+* {margin:0;padding:0;box-sizing:border-box}
+body {font-family:'Microsoft YaHei','Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;color:#333;background-color:#f8f9fa;overflow-x:hidden}
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+}
+.container {max-width:1200px;margin:0 auto;padding:20px}
+nav {background-color:white;box-shadow:0 2px 10px rgba(0,0,0,0.08);position:sticky;top:0;z-index:1000;transition:all 0.3s ease}
+.nav-container {max-width:1200px;margin:0 auto;padding:0 20px}
+.nav-list {list-style:none;display:flex;justify-content:center;gap:40px;padding:20px 0}
+.nav-item a {text-decoration:none;color:#333;font-weight:600;transition:all 0.3s ease;position:relative}
+.nav-item a:hover {color:#333}
+.nav-item a::after {content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background-color:#333;transition:width 0.3s ease}
+.nav-item a:hover::after {width:100%}
+header {background:linear-gradient(135deg,#f8f9fa 0%,#e9ecef 100%);color:#333;padding:100px 0;text-align:center;position:relative;overflow:hidden}
+header h1 {font-size:3.2rem;font-weight:300;margin-bottom:20px;position:relative;z-index:1;animation:fadeInDown 1s ease-out}
+header p {font-size:1.3rem;color:#666;max-width:800px;margin:0 auto;position:relative;z-index:1;animation:fadeInUp 1s ease-out 0.3s both}
+.section {padding:120px 0;position:relative}
+.section-title {text-align:center;margin-bottom:80px}
+.section-title h2 {font-size:2.8rem;font-weight:300;color:#333;margin-bottom:25px;position:relative;display:inline-block;animation:fadeInUp 1s ease-out}
+.section-title h2::after {content:'';position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);width:100px;height:3px;background-color:#333;animation:widthAnimation 2s ease-out 0.5s both}
+.section-title p {font-size:1.3rem;color:#666;animation:fadeInUp 1s ease-out 0.6s both}
+.digital-section {background-color:#fff}
+.cards-container {display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:60px;margin-top:80px}
+.digital-card {background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:all 0.4s ease;position:relative;opacity:0;transform:translateY(50px);animation:fadeInUp 1s ease-out forwards}
+.digital-card:nth-child(1) {animation-delay:0.2s}
+.digital-card:nth-child(2) {animation-delay:0.4s}
+.digital-card:nth-child(3) {animation-delay:0.6s}
+.digital-card:hover {transform:translateY(-10px);box-shadow:0 15px 30px rgba(0,0,0,0.12)}
+.digital-card .card-image {height:260px;background:#f8f9fa;display:flex;align-items:center;justify-content:center;color:#333;font-size:5rem;position:relative;overflow:hidden}
+.digital-card .card-image::before {content:'';position:absolute;top:0;left:0;width:100%;height:100%;background-size:cover;background-position:center;opacity:0.1}
+.digital-card:nth-child(1) .card-image::before {background-image:url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=texting%20phone%20screen%20with%20emojis%20and%20messages&image_size=square')}
+.digital-card:nth-child(2) .card-image::before {background-image:url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=memes%20and%20internet%20culture%20digital%20communication&image_size=square')}
+.digital-card:nth-child(3) .card-image::before {background-image:url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=social%20media%20couple%20photos%20performative%20intimacy&image_size=square')}
+.card-content {padding:40px}
+.card h3 {font-size:1.8rem;font-weight:600;margin-bottom:25px;color:#333;animation:fadeIn 1s ease-out 0.8s both}
+.card p {color:#666;margin-bottom:20px;line-height:1.8;animation:fadeIn 1s ease-out 1s both}
+footer {background-color:#333;color:white;text-align:center;padding:80px 0;position:relative}
+footer p {position:relative;z-index:1;font-size:1.1rem;opacity:0.9}
+@keyframes fadeIn {from {opacity:0}to {opacity:1}}
+@keyframes fadeInDown {from {opacity:0;transform:translateY(-50px)}to {opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp {from {opacity:0;transform:translateY(50px)}to {opacity:1;transform:translateY(0)}}
+@keyframes widthAnimation {from {width:0}to {width:100px}}
+.animation-section {padding:120px 0;background-color:#f8f9fa;position:relative}
+.animation-container {max-width:1200px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.animation-title {font-size:2.8rem;font-weight:300;margin-bottom:80px;color:#333;animation:fadeInUp 1s ease-out}
+.digital-animation {background:white;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.08);padding:60px;position:relative;opacity:0;transform:translateY(50px);animation:fadeInUp 1s ease-out 0.3s both}
+.animation-stages {display:grid;grid-template-columns:repeat(3, 1fr);gap:30px}
+.stage {background:#f8f9fa;border:1px solid #e9ecef;border-radius:12px;padding:40px;transition:all 0.3s ease;position:relative}
+.stage:hover {transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,0.08)}
+.stage-icon {font-size:4rem;margin-bottom:20px;position:relative;z-index:1}
+.stage-title {font-size:1.6rem;font-weight:600;margin-bottom:30px;position:relative;z-index:1}
+.phone-screen {background-color:#f0f0f0;border-radius:12px;padding:20px;position:relative;z-index:1}
+.message {margin-bottom:15px;max-width:70%;padding:12px 18px;border-radius:20px;animation:messageAnimation 1s ease-out forwards}
+.message.received {background-color:#e9ecef;border-bottom-left-radius:4px;align-self:flex-start;opacity:0;animation-delay:0.5s}
+.message.sent {background-color:#333;color:white;border-bottom-right-radius:4px;align-self:flex-end;margin-left:auto;opacity:0;animation-delay:0.7s}
+.meme-showcase {display:flex;justify-content:space-around;gap:20px;position:relative;z-index:1}
+.meme-item {background-color:#e9ecef;border-radius:10px;padding:20px;text-align:center;transition:all 0.3s ease;opacity:0;animation:memeAnimation 1s ease-out forwards}
+.meme-item:nth-child(1) {animation-delay:0.5s}
+.meme-item:nth-child(2) {animation-delay:0.7s}
+.meme-item:nth-child(3) {animation-delay:0.9s}
+.meme-item:hover {transform:scale(1.05);background-color:#dee2e6}
+.meme-emoji {font-size:2.5rem;margin-bottom:10px}
+.social-post {background-color:#e9ecef;border-radius:12px;overflow:hidden;position:relative;z-index:1;opacity:0;animation:postAnimation 1s ease-out 0.5s both}
+.post-image {background:#f8f9fa;height:150px;display:flex;align-items:center;justify-content:center}
+.couple-icon {font-size:4rem}
+.post-caption {padding:20px}
+.caption-text {font-size:1.1rem;margin-bottom:10px}
+.post-likes {display:flex;align-items:center;gap:10px}
+.like-icon {font-size:1.2rem}
+@keyframes messageAnimation {from {opacity:0;transform:translateY(20px)}to {opacity:1;transform:translateY(0)}}
+@keyframes memeAnimation {from {opacity:0;transform:scale(0.8)}to {opacity:1;transform:scale(1)}}
+@keyframes postAnimation {from {opacity:0;transform:translateY(30px)}to {opacity:1;transform:translateY(0)}}
+.silhouette-display {margin-bottom:80px;text-align:center;opacity:0;transform:translateY(30px);animation:fadeInUp 1s ease-out 0.3s both}
+.silhouette-display .silhouette-image {max-width:600px;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,0.08);border-radius:12px;overflow:hidden}
+.silhouette-display .silhouette-image img {width:100%;height:auto}
+.silhouette-display .silhouette-caption {margin-top:20px}
+.silhouette-display .silhouette-caption p {font-size:1.1rem;color:#666;font-style:italic}
+@media (max-width:768px) {header h1 {font-size:2.5rem}header p {font-size:1.1rem}.section-title h2 {font-size:2.2rem}.card h3 {font-size:1.5rem}.animation-title {font-size:2.2rem}.animation-stages {grid-template-columns:1fr}.meme-showcase {flex-direction:column;gap:15px}.silhouette-display .silhouette-image {max-width:100%}.nav-list {gap:20px}}@media (max-width:1024px) {.animation-stages {grid-template-columns:1fr}.digital-card {min-width:280px}}
+
+/* 点击效果样式 */
+.click-effect {
+    position: fixed;
+    pointer-events: none;
+    font-size: 24px;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+}
+
+@keyframes clickEffect {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -100px) scale(0);
+        opacity: 0;
+    }
+}
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="index.html">首页</a></li>
+                <li class="nav-item"><a href="classical.html">古典经典</a></li>
+                <li class="nav-item"><a href="digital.html">数字亲密</a></li>
+                <li class="nav-item"><a href="beyond.html">超越浪漫</a></li>
+                <li class="nav-item"><a href="summary.html">总结</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="610f62e5cb61480480dd21f83a15669a.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <header role="banner">
+        <div class="container">
+            <h1 aria-level="1">Module B: Digital Intimacy（数字亲密）</h1>
+            <p aria-describedby="header-description">数字时代的爱的表达与沟通方式</p>
+        </div>
+    </header>
+
+    <section class="section animation-section" id="digital-animation">
+        <div class="container">
+            <div class="animation-container">
+                <h2 class="animation-title">数字时代的爱的表达</h2>
+                <div class="digital-animation">
+                    <div class="animation-stages">
+                        <div class="stage texting-stage">
+                            <div class="stage-icon">📱</div>
+                            <div class="stage-title">短信语言</div>
+                            <div class="phone-screen">
+                                <div class="message received">
+                                    <div class="message-content">Hey, how are you? 😊</div>
+                                </div>
+                                <div class="message sent">
+                                    <div class="message-content">I'm good, miss you! ❤️</div>
+                                </div>
+                                <div class="message received">
+                                    <div class="message-content">I miss you too. Want to hang out later? 🥰</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stage meme-stage">
+                            <div class="stage-icon">😂</div>
+                            <div class="stage-title">表情包沟通</div>
+                            <div class="meme-showcase">
+                                <div class="meme-item">
+                                    <div class="meme-emoji">😻</div>
+                                    <div class="meme-text">想你啦！</div>
+                                </div>
+                                <div class="meme-item">
+                                    <div class="meme-emoji">🤗</div>
+                                    <div class="meme-text">抱一个～</div>
+                                </div>
+                                <div class="meme-item">
+                                    <div class="meme-emoji">🥺</div>
+                                    <div class="meme-text">委屈ing</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stage social-stage">
+                            <div class="stage-icon">📸</div>
+                            <div class="stage-title">社交媒体</div>
+                            <div class="social-post">
+                                <div class="post-image">
+                                    <div class="couple-icon">👫</div>
+                                </div>
+                                <div class="post-caption">
+                                    <div class="caption-text">My favorite person ❤️ #couplegoals</div>
+                                    <div class="post-likes">
+                                        <span class="like-icon">❤️</span>
+                                        <span class="like-count">128 likes</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section digital-section" id="digital">
+        <div class="container">
+            <div class="silhouette-display">
+                <div class="silhouette-image">
+                    <img src="images/vheer-image-1774924471871.png" alt="优雅舞蹈剪影">
+                </div>
+                <div class="silhouette-caption">
+                    <p>数字时代的亲密表达：展示了两个人通过非语言方式传递情感的优雅瞬间</p>
+                </div>
+            </div>
+            <div class="cards-container">
+                <div class="digital-card card">
+                    <div class="card-image">📱</div>
+                    <div class="card-content">
+                        <h3>Texting Linguistics（短信语言）</h3>
+                        <p>Digital communication has changed the way we express love, and texting linguistics has become a new "love language" in modern relationships.（数字沟通改变了我们表达爱的方式，短信语言已成为现代关系中一种新的“爱的语言”）</p>
+                        <p><strong>Abbreviation & Emoji（缩写与表情符号）</strong>：为了便捷沟通，人们会使用缩写（e.g., "ily" for "I love you", "rn" for "right now", "ttyl" for "talk to you later"），同时搭配表情符号（❤️, 😘, 🥰, 😊）来弥补文字无法传递的情绪，让爱意表达更直观、更柔和。</p>
+                        <p><strong>Indirect Expression（间接表达）</strong>：数字沟通中，人们常常通过“暗示”表达爱意，而非直白的“ I love you”。例如，“Did you eat?”, “Good night, sweet dreams”, “I miss talking to you”——这些简单的话语，在数字语境中，都是亲密关系的体现。</p>
+                        <p><strong>Instantaneity & Continuity（即时性与连续性）</strong>：与古典时代“书信往来”的延迟性不同，短信沟通可以即时回应，让亲密关系保持“在线”状态，哪怕两人相隔遥远，也能通过持续的短信互动维持情感联结。</p>
+                    </div>
+                </div>
+                <div class="digital-card card">
+                    <div class="card-image">😂</div>
+                    <div class="card-content">
+                        <h3>Meme Communication（表情包沟通）</h3>
+                        <p>Memes have become an important tool for expressing intimacy in digital relationships, especially among young people.（表情包已成为数字关系中表达亲密的重要工具，尤其在年轻人之间）</p>
+                        <p><strong>Shared Humor（共同的幽默感）</strong>：双方通过发送彼此熟悉的表情包，传递默契与理解，例如，用搞笑的猫咪表情包表达“想你”，用可爱的卡通表情包化解尴尬，这种方式轻松、有趣，能拉近彼此的距离。</p>
+                        <p><strong>Emotional Substitution（情绪替代）</strong>：当无法用文字准确表达情绪时，表情包可以替代语言，传递更丰富的情感。例如，用“流泪猫猫头”表达委屈，用“比心”表情包表达爱意，让沟通更具感染力。</p>
+                    </div>
+                </div>
+                <div class="digital-card card">
+                    <div class="card-image">📸</div>
+                    <div class="card-content">
+                        <h3>Performative Intimacy on Social Media（社交媒体上的表演性亲密关系）</h3>
+                        <p>In the digital age, intimacy is no longer private; it is often "performed" on social media for others to see.（在数字时代，亲密关系不再是私密的，它常常在社交媒体上被“表演”给别人看）</p>
+                        <p><strong>Definition（定义）</strong>：Performative intimacy refers to the behavior of couples or people in intimate relationships showing their intimacy on social media (e.g., posting couple photos, writing love captions, tagging each other) to gain recognition, praise, or show their relationship status.（表演性亲密关系指情侣或处于亲密关系中的人，在社交媒体上展示彼此的亲密（如发布情侣照、写爱意文案、@对方），以获得认可、赞美或彰显自己的关系状态）。</p>
+                        <p><strong>Examples（示例）</strong>：Posting a photo of holding hands with the caption "My favorite person"; Tagging your partner in a romantic song and saying "For you"; Posting a screenshot of your chat records to show your sweet interaction.（示例：发布牵手照片并配文“我最爱的人”；给伴侣分享一首浪漫歌曲并@对方说“为你而发”；发布聊天记录截图，展示彼此的甜蜜互动）。</p>
+                        <p><strong>Reflection（反思）</strong>：While performative intimacy can enhance the sense of ritual in a relationship, it may also make intimacy "superficial"——sometimes people care more about how others perceive their relationship than the true feelings between them.（反思：表演性亲密关系虽然能增强关系中的仪式感，但也可能让亲密变得“表面化”——有时人们更在意别人对自己关系的看法，而非彼此之间的真实情感）。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 从文学到Tinder：爱的叙事演变 - 英语课堂展示</p>
+        </div>
+    </footer>
+
+    <script>
+// 滚动动画
+function handleScrollAnimation() {
+    const elements = document.querySelectorAll('.digital-card');
+    
+    elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+            element.style.animationPlayState = 'running';
+        }
+    });
+}
+
+// 导航栏滚动效果
+window.addEventListener('scroll', function() {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 100) {
+        nav.style.background = 'rgba(255, 255, 255, 0.98)';
+        nav.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.15)';
+    } else {
+        nav.style.background = 'white';
+        nav.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.1)';
+    }
+});
+
+// 视差滚动效果
+function initParallax() {
+    window.addEventListener('scroll', function() {
+        const scrolled = window.pageYOffset;
+        const speed = scrolled * 0.5;
+        document.querySelector('header').style.transform = `translateY(${speed}px)`;
+    });
+}
+
+// 初始化所有特效
+window.addEventListener('load', function() {
+    handleScrollAnimation();
+    initParallax();
+});
+
+window.addEventListener('scroll', handleScrollAnimation);
+// 初始检查
+window.addEventListener('load', handleScrollAnimation);
+    </script>
+
+    <!-- 点击效果脚本 -->
+    <script src="click-effects.js"></script>
+</body>
+</html>

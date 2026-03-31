@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>从文学到Tinder：爱的叙事演变 - 总结</title>
+    <style>
+* {margin:0;padding:0;box-sizing:border-box}
+body {font-family:'Microsoft YaHei','Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;color:#333;background-color:#f8f9fa;overflow-x:hidden}
+.container {max-width:1200px;margin:0 auto;padding:20px}
+nav {background-color:white;box-shadow:0 2px 10px rgba(0,0,0,0.08);position:sticky;top:0;z-index:1000;transition:all 0.3s ease}
+.nav-container {max-width:1200px;margin:0 auto;padding:0 20px}
+.nav-list {list-style:none;display:flex;justify-content:center;gap:40px;padding:20px 0}
+.nav-item a {text-decoration:none;color:#333;font-weight:600;transition:all 0.3s ease;position:relative}
+.nav-item a:hover {color:#333}
+.nav-item a::after {content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background-color:#333;transition:width 0.3s ease}
+.nav-item a:hover::after {width:100%}
+header {background:linear-gradient(135deg,#f8f9fa 0%,#e9ecef 100%);color:#333;padding:100px 0;text-align:center;position:relative;overflow:hidden}
+header h1 {font-size:3.2rem;font-weight:300;margin-bottom:20px;position:relative;z-index:1;animation:fadeInDown 1s ease-out}
+header p {font-size:1.3rem;color:#666;max-width:800px;margin:0 auto;position:relative;z-index:1;animation:fadeInUp 1s ease-out 0.3s both}
+.summary-section {padding:120px 0;background-color:white}
+.summary-container {max-width:800px;margin:0 auto}
+.summary-title {font-size:2.8rem;font-weight:300;margin-bottom:60px;color:#333;text-align:center;animation:fadeInUp 1s ease-out}
+.summary-content {font-size:1.2rem;line-height:1.8;color:#666;animation:fadeInUp 1s ease-out 0.3s both}
+.summary-content h3 {font-size:1.8rem;font-weight:600;margin-top:50px;margin-bottom:25px;color:#333;animation:fadeInUp 1s ease-out 0.5s both}
+.summary-content p {margin-bottom:25px;animation:fadeInUp 1s ease-out 0.7s both}
+.summary-content ul {margin-bottom:25px;padding-left:20px;animation:fadeInUp 1s ease-out 0.9s both}
+.summary-content li {margin-bottom:12px}
+.key-points {background-color:#f8f9fa;padding:40px;border-radius:12px;margin-top:50px;animation:fadeInUp 1s ease-out 1.1s both}
+.key-points h3 {margin-bottom:25px}
+.key-points ul {list-style:none;padding:0}
+.key-points li {background-color:white;padding:15px;border-radius:8px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,0.08);transition:all 0.3s ease}
+.key-points li:hover {transform:translateX(10px);box-shadow:0 4px 15px rgba(0,0,0,0.12)}
+.conclusion {background:#333;color:white;padding:60px;border-radius:12px;margin-top:50px;animation:fadeInUp 1s ease-out 1.3s both}
+.conclusion h3 {color:white;margin-bottom:25px}
+.conclusion p {opacity:0.9;margin-bottom:20px}
+footer {background-color:#333;color:white;text-align:center;padding:80px 0;position:relative}
+footer p {position:relative;z-index:1;font-size:1.1rem;opacity:0.9}
+@keyframes fadeIn {from {opacity:0}to {opacity:1}}
+@keyframes fadeInDown {from {opacity:0;transform:translateY(-50px)}to {opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp {from {opacity:0;transform:translateY(50px)}to {opacity:1;transform:translateY(0)}}
+.animation-section {padding:120px 0;background-color:#f8f9fa;position:relative}
+.animation-container {max-width:1200px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.animation-title {font-size:2.8rem;font-weight:300;margin-bottom:80px;color:#333;animation:fadeInUp 1s ease-out}
+.evolution-timeline {background:white;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.08);padding:60px;position:relative;opacity:0;transform:translateY(50px);animation:fadeInUp 1s ease-out 0.3s both}
+.timeline {display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;position:relative}
+.timeline::before {content:'';position:absolute;top:50%;left:0;width:100%;height:2px;background-color:#e9ecef;transform:translateY(-50%);z-index:0}
+.timeline-item {background:#f8f9fa;border:1px solid #e9ecef;color:#333;border-radius:12px;padding:30px;flex:1;min-width:220px;position:relative;z-index:1;transition:all 0.3s ease;opacity:0;transform:translateY(30px);animation:timelineItemAnimation 1s ease-out forwards}
+.timeline-item:nth-child(1) {animation-delay:0.5s}
+.timeline-item:nth-child(3) {animation-delay:0.7s}
+.timeline-item:nth-child(5) {animation-delay:0.9s}
+.timeline-item:hover {transform:translateY(-10px);box-shadow:0 10px 20px rgba(0,0,0,0.08)}
+.timeline-icon {font-size:3rem;margin-bottom:15px}
+.timeline-content h3 {font-size:1.5rem;font-weight:600;margin-bottom:10px}
+.timeline-content p {font-size:1.1rem;color:#666}
+.timeline-connector {width:16px;height:16px;background:#333;border-radius:50%;position:relative;z-index:1;opacity:0;animation:connectorAnimation 1s ease-out forwards}
+.timeline-connector:nth-child(2) {animation-delay:0.6s}
+.timeline-connector:nth-child(4) {animation-delay:0.8s}
+.core-message {margin-top:80px;background:#333;color:white;border-radius:12px;padding:40px;position:relative;z-index:1;opacity:0;animation:messageAnimation 1s ease-out 1.1s both}
+.message-icon {font-size:4rem;margin-bottom:20px}
+.core-message p {font-size:1.4rem;font-weight:600}
+@keyframes timelineItemAnimation {from {opacity:0;transform:translateY(30px)}to {opacity:1;transform:translateY(0)}}
+@keyframes connectorAnimation {from {opacity:0;transform:scale(0)}to {opacity:1;transform:scale(1)}}
+@keyframes messageAnimation {from {opacity:0;transform:scale(0.8)}to {opacity:1;transform:scale(1)}}
+@media (max-width:768px) {header h1 {font-size:2.5rem}header p {font-size:1.1rem}.summary-title {font-size:2.2rem}.summary-content h3 {font-size:1.5rem}.summary-content {font-size:1.1rem}.animation-title {font-size:2.2rem}.timeline {flex-direction:column;gap:40px}.timeline::before {display:none}.timeline-item {min-width:250px}.timeline-connector {transform:rotate(90deg)}.nav-list {gap:20px}}
+
+/* 点击效果样式 */
+.click-effect {
+    position: fixed;
+    pointer-events: none;
+    font-size: 24px;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+}
+
+@keyframes clickEffect {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -100px) scale(0);
+        opacity: 0;
+    }
+}
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="index.html">首页</a></li>
+                <li class="nav-item"><a href="classical.html">古典经典</a></li>
+                <li class="nav-item"><a href="digital.html">数字亲密</a></li>
+                <li class="nav-item"><a href="beyond.html">超越浪漫</a></li>
+                <li class="nav-item"><a href="summary.html">总结</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header role="banner">
+        <div class="container">
+            <h1 aria-level="1">📝 展示总结</h1>
+            <p aria-describedby="header-description">爱的叙事演变：从古典到现代的思考</p>
+        </div>
+    </header>
+
+    <section class="animation-section">
+        <div class="container">
+            <div class="animation-container">
+                <h2 class="animation-title">爱的叙事演变历程</h2>
+                <div class="evolution-timeline">
+                    <div class="timeline">
+                        <div class="timeline-item classical">
+                            <div class="timeline-icon">📚</div>
+                            <div class="timeline-content">
+                                <h3>古典时代</h3>
+                                <p>注重承诺与社会规范</p>
+                            </div>
+                        </div>
+                        <div class="timeline-connector"></div>
+                        <div class="timeline-item modern">
+                            <div class="timeline-icon">📱</div>
+                            <div class="timeline-content">
+                                <h3>数字时代</h3>
+                                <p>多样的表达与沟通方式</p>
+                            </div>
+                        </div>
+                        <div class="timeline-connector"></div>
+                        <div class="timeline-item beyond">
+                            <div class="timeline-icon">🌈</div>
+                            <div class="timeline-content">
+                                <h3>多元时代</h3>
+                                <p>重新定义亲密关系</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="core-message">
+                        <div class="message-icon">💖</div>
+                        <p>爱的本质始终不变，变化的只是表达形式</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="summary-section">
+        <div class="container">
+            <div class="summary-container">
+                <h2 class="summary-title">整体总结</h2>
+                <div class="summary-content">
+                    <p>本次英语课堂展示围绕“爱的叙事演变”展开，通过三个核心模块的分析，我们探索了从古典文学到现代数字时代的爱的表达与理解。</p>
+                    
+                    <h3>模块A：古典经典的启示</h3>
+                    <p>通过分析简·奥斯汀的《傲慢与偏见》等古典文学作品，我们看到了传统求爱仪式的严谨性和社会规范的重要性。与现代的“Situationship”相比，古典时期的爱情更加注重承诺和社会认可，而现代关系则更加灵活和个人化。</p>
+                    
+                    <h3>模块B：数字时代的亲密表达</h3>
+                    <p>数字技术的发展彻底改变了我们表达爱意的方式。从短信语言的简洁表达，到表情包的情感传递，再到社交媒体上的表演性亲密关系，数字时代的爱情呈现出前所未有的多样性和复杂性。</p>
+                    
+                    <h3>模块C：超越传统的爱的定义</h3>
+                    <p>现代社会对亲密关系的定义更加多元，不再局限于传统的浪漫爱情。柏拉图式灵魂伴侣、无性别亲密关系以及自我亲密关系/自爱的重要性都得到了更多的关注和认可。</p>
+                    
+                    <div class="key-points">
+                        <h3>核心要点</h3>
+                        <ul>
+                            <li>💖 爱的表达形式随时代变化，但核心情感需求始终不变</li>
+                            <li>📚 古典文学为我们理解现代关系提供了宝贵的历史视角</li>
+                            <li>📱 数字技术既增强了我们的沟通能力，也带来了新的挑战</li>
+                            <li>🌟 亲密关系的定义正在变得更加包容和多元</li>
+                            <li>🤝 无论时代如何变化，真诚和尊重始终是建立健康关系的基础</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="conclusion">
+                        <h3>结语</h3>
+                        <p>通过本次展示，我们不仅了解了不同时代的爱的表达形式，更重要的是学会了用批判性的眼光看待亲密关系的演变。在这个快速变化的世界里，我们应该保持开放的心态，尊重每个人对爱的独特理解和表达方式。</p>
+                        <p>最终，无论是古典还是现代，数字还是面对面，爱的本质始终是人类最基本、最美好的情感需求。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 从文学到Tinder：爱的叙事演变 - 英语课堂展示</p>
+        </div>
+    </footer>
+
+    <script>
+// 滚动动画
+function handleScrollAnimation() {
+    const elements = document.querySelectorAll('.summary-content h3, .summary-content p, .summary-content ul, .key-points, .conclusion');
+    
+    elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+            element.style.animationPlayState = 'running';
+        }
+    });
+}
+
+// 导航栏滚动效果
+window.addEventListener('scroll', function() {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 100) {
+        nav.style.background = 'rgba(255, 255, 255, 0.98)';
+        nav.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.15)';
+    } else {
+        nav.style.background = 'white';
+        nav.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.1)';
+    }
+});
+
+// 视差滚动效果
+function initParallax() {
+    window.addEventListener('scroll', function() {
+        const scrolled = window.pageYOffset;
+        const speed = scrolled * 0.5;
+        document.querySelector('header').style.transform = `translateY(${speed}px)`;
+    });
+}
+
+// 初始化所有特效
+window.addEventListener('load', function() {
+    handleScrollAnimation();
+    initParallax();
+});
+
+window.addEventListener('scroll', handleScrollAnimation);
+// 初始检查
+window.addEventListener('load', handleScrollAnimation);
+    </script>
+
+    <!-- 点击效果脚本 -->
+    <script src="click-effects.js"></script>
+</body>
+</html>

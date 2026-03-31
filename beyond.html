@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module C: Beyond Romance（超越浪漫）</title>
+    <style>
+* {margin:0;padding:0;box-sizing:border-box}
+body {font-family:'Microsoft YaHei','Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;color:#333;background-color:#f8f9fa;overflow-x:hidden}
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+}
+.container {max-width:1200px;margin:0 auto;padding:20px}
+nav {background-color:white;box-shadow:0 2px 10px rgba(0,0,0,0.08);position:sticky;top:0;z-index:1000;transition:all 0.3s ease}
+.nav-container {max-width:1200px;margin:0 auto;padding:0 20px}
+.nav-list {list-style:none;display:flex;justify-content:center;gap:40px;padding:20px 0}
+.nav-item a {text-decoration:none;color:#333;font-weight:600;transition:all 0.3s ease;position:relative}
+.nav-item a:hover {color:#333}
+.nav-item a::after {content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background-color:#333;transition:width 0.3s ease}
+.nav-item a:hover::after {width:100%}
+header {background:linear-gradient(135deg,#f8f9fa 0%,#e9ecef 100%);color:#333;padding:100px 0;text-align:center;position:relative;overflow:hidden}
+header h1 {font-size:3.2rem;font-weight:300;margin-bottom:20px;position:relative;z-index:1;animation:fadeInDown 1s ease-out}
+header p {font-size:1.3rem;color:#666;max-width:800px;margin:0 auto;position:relative;z-index:1;animation:fadeInUp 1s ease-out 0.3s both}
+.section {padding:120px 0;position:relative}
+.section-title {text-align:center;margin-bottom:80px}
+.section-title h2 {font-size:2.8rem;font-weight:300;color:#333;margin-bottom:25px;position:relative;display:inline-block;animation:fadeInUp 1s ease-out}
+.section-title h2::after {content:'';position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);width:100px;height:3px;background-color:#333;animation:widthAnimation 2s ease-out 0.5s both}
+.section-title p {font-size:1.3rem;color:#666;animation:fadeInUp 1s ease-out 0.6s both}
+.beyond-section {background:#333;color:white;padding:120px 0;position:relative}
+.beyond-container {max-width:1000px;margin:0 auto;text-align:center;position:relative;z-index:1;opacity:0;transform:translateY(50px);animation:fadeInUp 1s ease-out 0.3s both}
+.beyond-title {font-size:2.8rem;font-weight:300;margin-bottom:40px;animation:fadeInUp 1s ease-out}
+.beyond-content {font-size:1.3rem;margin-bottom:60px;max-width:800px;margin-left:auto;margin-right:auto;line-height:1.8;animation:fadeInUp 1s ease-out 0.5s both}
+.beyond-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:50px;margin-top:80px}
+.beyond-item {background:rgba(255,255,255,0.08);backdrop-filter:blur(10px);padding:40px;border-radius:12px;transition:all 0.3s ease;opacity:0;transform:translateY(30px);animation:fadeInUp 1s ease-out forwards}
+.beyond-item:nth-child(1) {animation-delay:0.7s}
+.beyond-item:nth-child(2) {animation-delay:0.9s}
+.beyond-item:nth-child(3) {animation-delay:1.1s}
+.beyond-item:hover {transform:translateY(-10px);background:rgba(255,255,255,0.12)}
+.beyond-item h3 {font-size:1.6rem;font-weight:600;margin-bottom:20px;animation:fadeIn 1s ease-out}
+.beyond-item p {line-height:1.6;animation:fadeIn 1s ease-out 0.3s both;margin-bottom:20px}
+footer {background-color:#333;color:white;text-align:center;padding:80px 0;position:relative}
+footer p {position:relative;z-index:1;font-size:1.1rem;opacity:0.9}
+@keyframes fadeIn {from {opacity:0}to {opacity:1}}
+@keyframes fadeInDown {from {opacity:0;transform:translateY(-50px)}to {opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp {from {opacity:0;transform:translateY(50px)}to {opacity:1;transform:translateY(0)}}
+@keyframes widthAnimation {from {width:0}to {width:100px}}
+.animation-section {padding:120px 0;background-color:#f8f9fa;position:relative}
+.animation-container {max-width:1200px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.animation-title {font-size:2.8rem;font-weight:300;margin-bottom:80px;color:#333;animation:fadeInUp 1s ease-out}
+.beyond-animation {background:white;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.08);padding:60px;position:relative;opacity:0;transform:translateY(50px);animation:fadeInUp 1s ease-out 0.3s both}
+.intimacy-types {display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:50px}
+.intimacy-type {background:#f8f9fa;border:1px solid #e9ecef;border-radius:12px;padding:40px;transition:all 0.3s ease;position:relative}
+.intimacy-type:hover {transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,0.08)}
+.intimacy-icon {font-size:4rem;margin-bottom:20px;position:relative;z-index:1}
+.intimacy-title {font-size:1.6rem;font-weight:600;margin-bottom:30px;position:relative;z-index:1}
+.intimacy-content {position:relative;z-index:1}
+.activity {display:flex;align-items:center;gap:15px;margin-bottom:20px;opacity:0;transform:translateY(20px);animation:activityAnimation 1s ease-out forwards}
+.activity:nth-child(1) {animation-delay:0.5s}
+.activity:nth-child(2) {animation-delay:0.7s}
+.activity:nth-child(3) {animation-delay:0.9s}
+.activity-icon {font-size:1.8rem}
+.activity-text {font-size:1.1rem}
+@keyframes activityAnimation {from {opacity:0;transform:translateY(20px)}to {opacity:1;transform:translateY(0)}}
+.silhouette-display {margin-bottom:80px;text-align:center;opacity:0;transform:translateY(30px);animation:fadeInUp 1s ease-out 0.3s both}
+.silhouette-display .silhouette-image {max-width:600px;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,0.12);border-radius:12px;overflow:hidden}
+.silhouette-display .silhouette-image img {width:100%;height:auto}
+.silhouette-display .silhouette-caption {margin-top:20px}
+.silhouette-display .silhouette-caption p {font-size:1.1rem;color:white;font-style:italic}
+@media (max-width:768px) {header h1 {font-size:2.5rem}header p {font-size:1.1rem}.section-title h2 {font-size:2.2rem}.beyond-title {font-size:2.5rem}.beyond-content {font-size:1.2rem}.beyond-item h3 {font-size:1.5rem}.animation-title {font-size:2.2rem}.intimacy-types {grid-template-columns:1fr}.activity {flex-direction:column;gap:10px;text-align:center}.silhouette-display .silhouette-image {max-width:100%}.nav-list {gap:20px}}
+
+/* 点击效果样式 */
+.click-effect {
+    position: fixed;
+    pointer-events: none;
+    font-size: 24px;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+}
+
+@keyframes clickEffect {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -100px) scale(0);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="index.html">首页</a></li>
+                <li class="nav-item"><a href="classical.html">古典经典</a></li>
+                <li class="nav-item"><a href="digital.html">数字亲密</a></li>
+                <li class="nav-item"><a href="beyond.html">超越浪漫</a></li>
+                <li class="nav-item"><a href="summary.html">总结</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="610f62e5cb61480480dd21f83a15669a.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <header role="banner">
+        <div class="container">
+            <h1 aria-level="1">Module C: Beyond Romance（超越浪漫）</h1>
+            <p aria-describedby="header-description">重新定义亲密关系，探索爱的多元性</p>
+        </div>
+    </header>
+
+    <section class="section animation-section" id="beyond-animation">
+        <div class="container">
+            <div class="animation-container">
+                <h2 class="animation-title">爱的多元性</h2>
+                <div class="beyond-animation">
+                    <div class="intimacy-types">
+                        <div class="intimacy-type platonic">
+                            <div class="intimacy-icon">🤝</div>
+                            <div class="intimacy-title">柏拉图式灵魂伴侣</div>
+                            <div class="intimacy-content">
+                                <div class="activity">
+                                    <div class="activity-icon">🏠</div>
+                                    <div class="activity-text">共同生活</div>
+                                </div>
+                                <div class="activity">
+                                    <div class="activity-icon">🗣️</div>
+                                    <div class="activity-text">深度交流</div>
+                                </div>
+                                <div class="activity">
+                                    <div class="activity-icon">🌟</div>
+                                    <div class="activity-text">相互支持</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="intimacy-type self-love">
+                            <div class="intimacy-icon">❤️</div>
+                            <div class="intimacy-title">自我亲密关系</div>
+                            <div class="intimacy-content">
+                                <div class="activity">
+                                    <div class="activity-icon">📚</div>
+                                    <div class="activity-text">自我反思</div>
+                                </div>
+                                <div class="activity">
+                                    <div class="activity-icon">🌸</div>
+                                    <div class="activity-text">自我接纳</div>
+                                </div>
+                                <div class="activity">
+                                    <div class="activity-icon">🎉</div>
+                                    <div class="activity-text">自我关爱</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="intimacy-type diverse">
+                            <div class="intimacy-icon">🌈</div>
+                            <div class="intimacy-title">多元亲密关系</div>
+                            <div class="intimacy-content">
+                                <div class="activity">
+                                    <div class="activity-icon">👥</div>
+                                    <div class="activity-text">友情</div>
+                                </div>
+                                <div class="activity">
+                                    <div class="activity-icon">👨‍👩‍👧‍👦</div>
+                                    <div class="activity-text">家庭</div>
+                                </div>
+                                <div class="activity">
+                                    <div class="activity-icon">🌍</div>
+                                    <div class="activity-text">社区</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section beyond-section" id="beyond">
+        <div class="container">
+            <div class="beyond-container">
+                <div class="silhouette-display">
+                    <div class="silhouette-image">
+                        <img src="images/vheer-image-1774924509751.png" alt="深度对话剪影">
+                    </div>
+                    <div class="silhouette-caption">
+                        <p>超越浪漫的亲密关系：展示了两个人之间深度沟通和情感连接的瞬间</p>
+                    </div>
+                </div>
+                <div class="beyond-grid">
+                    <div class="beyond-item">
+                        <h3>Redefining Intimacy（重新定义亲密关系）</h3>
+                        <p>Traditional love narratives focus on romantic relationships (between couples), but in modern society, intimacy is not limited to romance. It can be between friends, family, or even between oneself and oneself.（传统的爱的叙事聚焦于浪漫关系（情侣之间），但在现代社会，亲密关系并不局限于浪漫，它可以存在于朋友之间、家人之间，甚至是自己与自己之间）。</p>
+                        <p>Our goal is to explore the diversity of intimacy and emphasize that "love" is not only about romance, but also about understanding, support, and self-acceptance.（我们的目标是探索亲密关系的多元性，强调“爱”不仅是浪漫，更是理解、支持与自我接纳）。</p>
+                    </div>
+                    <div class="beyond-item">
+                        <h3>Platonic Life Partners（柏拉图式灵魂伴侣）</h3>
+                        <p><strong>Definition（定义）</strong>：Platonic life partners (PLP) are two people who have a deep, intimate bond, support each other emotionally and practically, share their lives together, but have no romantic or physical intimacy. They are "soulmates" who choose to spend their lives together without romance.（定义：柏拉图式灵魂伴侣（PLP）是两个拥有深厚、亲密联结的人，在情感和实际生活中相互支持，共同生活，但没有浪漫或身体上的亲密。他们是选择不依靠浪漫、共度一生的“灵魂伴侣”）。</p>
+                        <p><strong>Key Features（核心特征）</strong>：No romantic/physical intimacy; Deep understanding and trust; Mutual support (in career, life, and emotional distress); Long-term commitment to each other; Share life goals and daily life (e.g., live together, travel together, support each other's dreams).（无浪漫/身体亲密；深厚的理解与信任；相互支持（事业、生活、情感困境中）；对彼此的长期承诺；共享人生目标与日常生活（如同居、一起旅行、支持彼此的梦想））。</p>
+                        <p><strong>Significance（意义）</strong>：Platonic life partners break the stereotype that "a happy life must have a romantic partner". They prove that intimacy can exist without romance, and that deep emotional connection is the core of any intimate relationship.（意义：柏拉图式灵魂伴侣打破了“幸福生活必须有浪漫伴侣”的刻板印象，证明了亲密关系可以脱离浪漫而存在，深厚的情感联结才是任何亲密关系的核心）。</p>
+                    </div>
+                    <div class="beyond-item">
+                        <h3>Self-Intimacy / Self-Love（自我亲密关系/自爱）</h3>
+                        <p><strong>What is Self-Love?（什么是自爱）</strong>：It is not selfishness, but treating oneself with kindness and respect. For example, acknowledging one's strengths and weaknesses, forgiving oneself for mistakes, taking care of one's physical and mental health, and doing things that make oneself happy.（它不是自私，而是以善意和尊重对待自己。例如，认可自己的优点和缺点，原谅自己的错误，照顾自己的身心健康，做让自己开心的事情）。</p>
+                        <p><strong>Why is it Important?（为什么重要）</strong>：Only when we have a good relationship with ourselves can we build healthy, equal intimate relationships with others. If we cannot accept ourselves, we may rely on others to gain a sense of security, which will make the relationship unbalanced.（只有当我们与自己建立良好的关系，才能与他人建立健康、平等的亲密关系。如果我们无法接纳自己，可能会依赖他人获得安全感，这会让关系变得失衡）。</p>
+                        <p><strong>How to Practice Self-Intimacy?（如何践行自我亲密）</strong>：Spend time alone (e.g., reading, listening to music, traveling alone); Reflect on your emotions and needs; Treat yourself kindly (e.g., buy yourself a small gift, take a break when tired); Set boundaries and say "no" when necessary.（独处（如阅读、听音乐、独自旅行）；反思自己的情绪和需求；善待自己（如给自己买小礼物、累的时候休息）；设立边界，必要时说“不”）。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 从文学到Tinder：爱的叙事演变 - 英语课堂展示</p>
+        </div>
+    </footer>
+
+    <script>
+// 滚动动画
+function handleScrollAnimation() {
+    const elements = document.querySelectorAll('.beyond-item');
+    
+    elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+            element.style.animationPlayState = 'running';
+        }
+    });
+}
+
+// 导航栏滚动效果
+window.addEventListener('scroll', function() {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 100) {
+        nav.style.background = 'rgba(255, 255, 255, 0.98)';
+        nav.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.15)';
+    } else {
+        nav.style.background = 'white';
+        nav.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.1)';
+    }
+});
+
+// 视差滚动效果
+function initParallax() {
+    window.addEventListener('scroll', function() {
+        const scrolled = window.pageYOffset;
+        const speed = scrolled * 0.5;
+        document.querySelector('header').style.transform = `translateY(${speed}px)`;
+    });
+}
+
+// 初始化所有特效
+window.addEventListener('load', function() {
+    handleScrollAnimation();
+    initParallax();
+});
+
+window.addEventListener('scroll', handleScrollAnimation);
+// 初始检查
+window.addEventListener('load', handleScrollAnimation);
+    </script>
+
+    <!-- 点击效果脚本 -->
+    <script src="click-effects.js"></script>
+</body>
+</html>

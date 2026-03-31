@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module A: Classical Canon（古典经典）</title>
+    <style>
+* {margin:0;padding:0;box-sizing:border-box}
+body {font-family:'Segoe UI', 'Helvetica Neue', Arial, sans-serif;line-height:1.6;color:#333;background-color:#f8f9fa;overflow-x:hidden;scroll-behavior:smooth}
+.container {max-width:1200px;margin:0 auto;padding:20px}
+nav {background-color:rgba(255,255,255,0.98);backdrop-filter:blur(15px);box-shadow:0 2px 30px rgba(0,0,0,0.08);position:sticky;top:0;z-index:1000;transition:all 0.3s ease}
+.nav-container {max-width:1200px;margin:0 auto;padding:0 20px}
+.nav-list {list-style:none;display:flex;justify-content:center;gap:40px;padding:15px 0}
+.nav-item a {text-decoration:none;color:#333;font-weight:600;transition:all 0.3s ease;position:relative;padding:8px 12px;border-radius:6px}
+.nav-item a::after {content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;background:#333;transition:all 0.3s ease;transform:translateX(-50%)}
+.nav-item a:hover {color:#555;transform:translateY(-2px)}
+.nav-item a:hover::after {width:100%}
+.nav-item a.active {color:#555;background-color:rgba(0,0,0,0.05)}
+header {color:#333;padding:150px 0;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,0.05);position:relative;overflow:hidden}
+
+/* 视频背景样式 */
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7); /* 调整视频亮度，确保文字清晰可读 */
+}
+
+header::after {content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at 50% 50%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);z-index:1}
+.header-content {position:relative;z-index:1}
+header h1 {font-size:3rem;margin-bottom:20px;font-weight:300;letter-spacing:1px;animation:fadeInDown 1s ease-out}
+header p {font-size:1.2rem;max-width:800px;margin:0 auto;opacity:0.8;position:relative;animation:fadeInUp 1s ease-out 0.5s both;line-height:1.8}
+.header-button {display:inline-block;margin-top:30px;background:#333;color:white;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:1rem;transition:all 0.3s ease;box-shadow:0 4px 20px rgba(0,0,0,0.1);position:relative;overflow:hidden;animation:fadeInUp 1s ease-out 0.8s both}
+.header-button::before {content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:all 0.6s ease}
+.header-button:hover {transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,0.15)}
+.header-button:hover::before {left:100%}
+.section {padding:120px 0;position:relative}
+.section-title {text-align:center;margin-bottom:70px}
+.section-title h2 {font-size:2.5rem;color:#333;margin-bottom:20px;position:relative;display:inline-block;animation:fadeInUp 1s ease-out;font-weight:300}
+.section-title h2::after {content:'';position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);width:120px;height:3px;background:#333;border-radius:2px;animation:widthAnimation 2s ease-out 0.5s both}
+.section-title p {font-size:1.2rem;color:#666;animation:fadeInUp 1s ease-out 0.6s both}
+.info-section {background-color:white;position:relative}
+.info-container {max-width:1000px;margin:0 auto;background:#f8f9fa;padding:60px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.05);position:relative;z-index:1;opacity:0;transform:translateY(50px);animation:fadeInUp 1s ease-out 0.3s both}
+.info-item {margin-bottom:40px;opacity:0;transform:translateX(-50px);animation:fadeInLeft 1s ease-out forwards}
+.info-item:nth-child(1) {animation-delay:0.5s}
+.info-item:nth-child(2) {animation-delay:0.7s}
+.info-item:nth-child(3) {animation-delay:0.9s}
+.info-item h3 {font-size:1.6rem;margin-bottom:20px;color:#333;font-weight:500}
+.info-item p {color:#666;line-height:1.8;margin-bottom:20px}
+.info-item ul {margin-left:20px; margin-top:10px; margin-bottom:10px}
+.info-item li {margin-bottom:10px}
+footer {background:#333;color:white;text-align:center;padding:100px 0;position:relative;overflow:hidden;box-shadow:0 -10px 30px rgba(0,0,0,0.1)}
+footer::before {content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=subtle%20abstract%20pattern%20dark%20background&image_size=landscape_16_9');background-size:cover;background-position:center;opacity:0.1}
+footer::after {content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:#555}
+.footer-content {position:relative;z-index:1}
+.footer-logo {font-size:3rem;margin-bottom:25px}
+footer p {font-size:1.1rem;margin-bottom:15px;opacity:0.8}
+.footer-social {display:flex;justify-content:center;gap:20px;margin-top:40px}
+.footer-social a {display:inline-block;width:45px;height:45px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;transition:all 0.3s ease}
+.footer-social a:hover {background:rgba(255,255,255,0.15);transform:translateY(-3px)}
+.footer-bottom {margin-top:50px;padding-top:25px;border-top:1px solid rgba(255,255,255,0.1)}
+.footer-bottom p {font-size:0.9rem;opacity:0.6}
+@keyframes fadeIn {from {opacity:0}to {opacity:1}}
+@keyframes fadeInDown {from {opacity:0;transform:translateY(-50px)}to {opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp {from {opacity:0;transform:translateY(50px)}to {opacity:1;transform:translateY(0)}}
+@keyframes fadeInLeft {from {opacity:0;transform:translateX(-50px)}to {opacity:1;transform:translateX(0)}}
+@keyframes widthAnimation {from {width:0}to {width:120px}}
+.animation-section {padding:120px 0;background-color:#f8f9fa;position:relative;overflow:hidden}
+.animation-section::before {content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=subtle%20geometric%20patterns%20light%20background&image_size=landscape_16_9');background-size:cover;background-position:center;opacity:0.03}
+.animation-container {max-width:1000px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.animation-title {font-size:2.5rem;margin-bottom:70px;color:#333;animation:fadeInUp 1s ease-out;font-weight:300}
+.courtship-animation {background:white;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.05);padding:60px;position:relative;opacity:0;transform:translateY(50px);animation:fadeInUp 1s ease-out 0.3s both}
+.comparison-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:50px}
+.courtship-type {background:white;color:#333;border-radius:12px;padding:40px;transition:all 0.3s ease;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.05)}
+.courtship-type:hover {transform:translateY(-10px);box-shadow:0 15px 30px rgba(0,0,0,0.1)}
+.courtship-icon {font-size:3.5rem;margin-bottom:20px;position:relative;z-index:1}
+.courtship-title {font-size:1.6rem;font-weight:600;margin-bottom:30px;position:relative;z-index:1}
+.courtship-steps {position:relative;z-index:1}
+.step {display:flex;align-items:center;gap:15px;margin-bottom:20px;opacity:0;transform:translateX(-30px);animation:stepAnimation 1s ease-out forwards}
+.step:nth-child(1) {animation-delay:0.5s}
+.step:nth-child(2) {animation-delay:0.7s}
+.step:nth-child(3) {animation-delay:0.9s}
+.step-number {background-color:#f8f9fa;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1.1rem}
+.step-content {font-size:1.1rem}
+@keyframes stepAnimation {from {opacity:0;transform:translateX(-30px)}to {opacity:1;transform:translateX(0)}}
+/* 按钮点击波纹效果 */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.silhouette-display {margin-bottom:40px;text-align:center;opacity:0;transform:translateY(30px);animation:fadeInUp 1s ease-out 0.3s both}
+.silhouette-display .silhouette-image {max-width:600px;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,0.05);border-radius:12px;overflow:hidden;transition:all 0.5s ease}
+.silhouette-display .silhouette-image:hover {transform:scale(1.02);box-shadow:0 15px 30px rgba(0,0,0,0.1)}
+.silhouette-display .silhouette-image img {width:100%;height:auto}
+.silhouette-display .silhouette-caption {margin-top:20px}
+.silhouette-display .silhouette-caption p {font-size:1.1rem;color:#666;font-style:italic}
+@media (max-width:768px) {header h1 {font-size:2.2rem}header p {font-size:1.1rem}.section-title h2 {font-size:2.2rem}.info-container {padding:40px}.info-item h3 {font-size:1.4rem}.animation-title {font-size:2.2rem}.comparison-grid {grid-template-columns:1fr}.step {flex-direction:column;gap:10px;text-align:center}.step-number {margin-bottom:10px}.silhouette-display .silhouette-image {max-width:100%}}
+
+/* 点击效果样式 */
+.click-effect {
+    position: fixed;
+    pointer-events: none;
+    font-size: 24px;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+}
+
+@keyframes clickEffect {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -100px) scale(0);
+        opacity: 0;
+    }
+}
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="index.html">首页</a></li>
+                <li class="nav-item"><a href="classical.html">古典经典</a></li>
+                <li class="nav-item"><a href="digital.html">数字亲密</a></li>
+                <li class="nav-item"><a href="beyond.html">超越浪漫</a></li>
+                <li class="nav-item"><a href="summary.html">总结</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header role="banner">
+        <!-- 视频背景 -->
+        <div class="video-background">
+            <video autoplay muted loop playsinline>
+                <source src="610f62e5cb61480480dd21f83a15669a.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="container">
+            <div class="header-content">
+                <h1 aria-level="1">Module A: Classical Canon（古典经典）</h1>
+                <p aria-describedby="header-description">古典作品中的求爱仪式与现代Situationship的对比</p>
+                <a href="#classical" class="header-button">探索内容</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section animation-section" id="classical-animation">
+        <div class="container">
+            <div class="animation-container">
+                <h2 class="animation-title">古典与现代的求爱对比</h2>
+                <div class="courtship-animation">
+                    <div class="comparison-grid">
+                        <div class="courtship-type classical">
+                            <div class="courtship-icon">📜</div>
+                            <div class="courtship-title">古典求爱</div>
+                            <div class="courtship-steps">
+                                <div class="step" data-step="1">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">正式登门</div>
+                                </div>
+                                <div class="step" data-step="2">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">表明心意</div>
+                                </div>
+                                <div class="step" data-step="3">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">承诺婚姻</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="courtship-type modern">
+                            <div class="courtship-icon">🤳</div>
+                            <div class="courtship-title">现代Situationship</div>
+                            <div class="courtship-steps">
+                                <div class="step" data-step="1">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">随意约会</div>
+                                </div>
+                                <div class="step" data-step="2">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">保持联系</div>
+                                </div>
+                                <div class="step" data-step="3">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">无明确承诺</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section info-section" id="classical">
+        <div class="container">
+            <div class="info-container">
+                <div class="silhouette-display">
+                    <div class="silhouette-image">
+                        <img src="images/vheer-image-1774924437513.png" alt="浪漫情侣剪影">
+                    </div>
+                    <div class="silhouette-caption">
+                        <p>古典爱情的浪漫剪影：展示了传统求爱中两个人之间的亲密与承诺</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <h3>Courtship Rituals in Classical Works（古典作品中的求爱仪式）</h3>
+                    <p><strong>Formality & Ritualism（正式性与仪式感）</strong>：古典求爱并非随意而为，而是遵循严格的社会规范和礼仪。例如，简·奥斯汀《傲慢与偏见》中，达西先生第一次向伊丽莎白求婚时，虽态度傲慢，但仍遵循当时贵族求爱的基本流程——正式登门、表明心意、强调门第与情感的平衡；莎士比亚《罗密欧与朱丽叶》中，罗密欧通过诗歌、月下私会的方式表达爱意，即便跨越家族仇恨，也保留着浪漫主义的求爱仪式，而非直白的情感宣泄。</p>
+                    <p><strong>Commitment-Oriented（以承诺为导向）</strong>：古典求爱最终的目标是建立稳定的婚姻关系，爱意的表达始终围绕“一生一世”的承诺展开。无论是伊丽莎白与达西的彼此救赎，还是罗密欧与朱丽叶的生死相随，求爱过程虽有波折，但核心都是“寻找终身伴侣”，而非短暂的情感陪伴。</p>
+                    <p><strong>Social Context（社会背景）</strong>：当时的社会等级森严、礼教约束严格，求爱不仅是个人情感的表达，还与家族荣誉、社会地位紧密相关。因此，求爱仪式不仅是爱的表达，也是社会规则的体现。</p>
+                </div>
+                <div class="info-item">
+                    <h3>Comparison with Modern “Situationship”（与现代“Situationship”的对比）</h3>
+                    <p><strong>Definition（定义）</strong>：A type of romantic relationship that is not clearly defined, without explicit commitment, usually between two people who spend time together, have romantic or physical intimacy, but do not call each other "boyfriend/girlfriend"（一种没有明确界定、缺乏明确承诺的浪漫关系，通常是两个人一起相处、有浪漫或身体上的亲密，但不称彼此为“男朋友/女朋友”）。</p>
+                    <p><strong>对比核心</strong>：</p>
+                    <ul>
+                        <li><strong>Commitment</strong>: Classical courtship → committed (for marriage); Situationship → uncommitted (no clear future).</li>
+                        <li><strong>Formality</strong>: Classical courtship → formal, follows social norms; Situationship → casual, no fixed rituals (e.g., no formal dates, no family involvement).</li>
+                        <li><strong>Purpose</strong>: Classical courtship → build a long-term, stable family; Situationship → focus on present comfort, no pressure of commitment.</li>
+                    </ul>
+                </div>
+                <div class="info-item">
+                    <h3>Summary for Module A（模块总结）</h3>
+                    <p>The evolution from classical courtship to modern situationship reflects the changes of social values: from "social obligation first" to "individual comfort first". Classical love narratives are about commitment and social order, while modern situationship is a product of individualism and freedom in relationships.（从古典求爱到现代Situationship的演变，反映了社会价值观的变化：从“社会义务优先”到“个人舒适优先”。古典爱的叙事围绕承诺与社会秩序展开，而现代Situationship则是关系中个人主义与自由的产物。）</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">📚</div>
+                <p>Module A: Classical Canon（古典经典）</p>
+                <p>探索古典作品中的求爱仪式</p>
+                <div class="footer-social">
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="YouTube">📺</a>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 从文学到Tinder：爱的叙事演变 - 英语课堂展示</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+// 滚动动画
+function handleScrollAnimation() {
+    const elements = document.querySelectorAll('.info-item');
+    
+    elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+            element.style.animationPlayState = 'running';
+        }
+    });
+}
+
+// 导航栏滚动效果
+window.addEventListener('scroll', function() {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 100) {
+        nav.style.background = 'rgba(255, 255, 255, 0.98)';
+        nav.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.15)';
+    } else {
+        nav.style.background = 'rgba(255, 255, 255, 0.95)';
+        nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+    }
+});
+
+// 视差滚动效果
+function initParallax() {
+    window.addEventListener('scroll', function() {
+        const scrolled = window.pageYOffset;
+        const speed = scrolled * 0.5;
+        document.querySelector('header').style.transform = `translateY(${speed}px)`;
+    });
+}
+
+// 按钮点击特效
+function initButtonEffects() {
+    const buttons = document.querySelectorAll('.header-button');
+    buttons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            ripple.style.width = ripple.style.height = `${size}px`;
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            ripple.classList.add('ripple');
+            
+            this.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+    });
+}
+
+// 初始化所有特效
+window.addEventListener('load', function() {
+    handleScrollAnimation();
+    initParallax();
+    initButtonEffects();
+});
+    </script>
+
+    <!-- 点击效果脚本 -->
+    <script src="click-effects.js"></script>
+</body>
+</html>
